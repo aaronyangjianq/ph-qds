@@ -641,7 +641,8 @@ window.PH_QDS_IO = (() => {
       return downloadBlob(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name);
     }
     const cells=reportCells(record,recordMeasures(table,row,record));
-    downloadBlob(xlsx(reportRows(cells),reportLayout),name);
+    const fromSnapshot=state.data?.mode==='snapshot';
+    downloadBlob(xlsx(reportRows(cells),reportLayout),fromSnapshot ? name.replace(/\.xlsx$/, '-快照生成.xlsx') : name);
   }
 
   function exportWorkbook(table, entries) {
