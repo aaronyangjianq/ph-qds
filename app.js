@@ -162,6 +162,7 @@ window.PH_QDS_IO = (() => {
     ['原因分析',['发生原因','流出原因']]
   ];
   const measureFields = ['再发防止对策','流出防止对策','完成进度','责任部门','责任人','计划完成时间','实际完成时间','对策附件'];
+  const modalOnlyFields = new Set(['订单数量','抽检数量','不良数量','不良率(%)','紧急围堵']);
   const descriptionFields = [
     ['What 发生问题','What发生问题'],['Why 标准是什么/实际是什么','Why标准是什么/实际是什么'],
     ['When 发生时间','When发生时间'],['How many 严重程度/发生不良率','How many严重程度/发生不良率'],
@@ -259,6 +260,9 @@ window.PH_QDS_IO = (() => {
     const sections=feedbackSections.map(([title,labels])=>{
       const contents=labels.map(label => {
         let value=recordValue(record,label);
+        if (readOnly && state.data?.mode==='snapshot' && !value && modalOnlyFields.has(label) && !Object.hasOwn(record,label)) {
+          value='未采集';
+        }
         if (label==='提报人' && modal.isNew && !value) value=user;
         return feedbackFormField(label,value,options[label],readOnly,label==='提报人'||label==='责任担当',modal.isNew && requiredFeedbackFields.has(label));
       }).join('');
